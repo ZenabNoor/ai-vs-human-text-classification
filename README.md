@@ -46,6 +46,27 @@ Evaluated on a held-out test set of **72,575 essays** that the models never saw 
   <img src="images/confusion_matrices.png" alt="Confusion matrices of the three models" width="900">
 </p>
 
+## 🧠 Neural networks
+
+A second notebook, **[Neural_Networks.ipynb](Neural_Networks.ipynb)**, applies 10 neural network architectures to the same task.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZenabNoor/ai-vs-human-text-classification/blob/main/Neural_Networks.ipynb)
+
+| Network | Input | Idea | Accuracy |
+|---|---|---|:---:|
+| MLP | TF-IDF words | Fully connected layers | 98.68% |
+| Transformer | Word sequence | Self-attention over all words at once | 98.25% |
+| CNN | Word sequence | Finds 5-word phrases with filters | 98.15% |
+| GRU | Word sequence | Lighter LSTM with 2 gates | 97.68% |
+| LSTM | Word sequence | 3 gates decide what to remember | 97.45% |
+| RNN | Word sequence | Reads word by word with a short memory | 94.62% |
+| Autoencoder | TF-IDF words | Compresses to 32 numbers, then Logistic Regression | 90.12% |
+| RBFNN | 8 writing-style features | Distance to 100 typical essays | 85.18% |
+| SOM | 8 writing-style features | Unsupervised 10 x 10 map | 81.50% |
+
+- The 10th network, a **GAN**, generates synthetic writing-style data, so it has no classification accuracy.
+- These networks use a balanced sample of **20,000 essays** (16,000 train / 4,000 test), so the scores are not directly comparable
+  with the main results above, which use the full dataset.
+
 ## 🔄 Pipeline
 
 ```mermaid
@@ -144,11 +165,31 @@ streamlit run app.py
 
 On Windows you can also double-click **`run_app.bat`**. Paste an essay (20+ words) and click **Check**.
 
+## 🌐 Deployment
+
+The final model is deployed as a **Streamlit web app** ([`app.py`](app.py)):
+
+1. After training, the whole pipeline (TF-IDF + Linear SVM) is saved as one file with `joblib`:
+   `models/ai_vs_human_model.joblib`.
+2. `app.py` loads that file once (`@st.cache_resource`) and shows a text box.
+3. When the user clicks **Check**, the app calls `model.predict_proba([text])` and shows *Human* or *AI* with a probability.
+
+| Where | How |
+|---|---|
+| **Local computer** | `streamlit run app.py` (or double-click `run_app.bat` on Windows), then open `http://localhost:8501` |
+| **Streamlit Community Cloud** (free hosting) | Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub → **Create app** → choose this repo, branch `main`, file `app.py` → **Deploy**. It installs `requirements.txt` and gives a public link |
+
+## 📚 Related research
+
+This project is compared with 6 published papers on AI-text detection (GLTR, HC3, DetectGPT, Ghostbuster, M4, and
+Liang et al. on detector bias) in **[docs/Research_Comparison.md](docs/Research_Comparison.md)**.
+
 ## 📁 Project structure
 
 ```
 ai-vs-human-text-classification/
 ├── AI_vs_Human_Text_Classification.ipynb   # full pipeline: EDA → training → evaluation → saving
+├── Neural_Networks.ipynb                  # 10 neural networks on a 20,000-essay sample
 ├── app.py                                  # Streamlit web app
 ├── run_app.bat                             # one-click launcher for Windows
 ├── requirements.txt
@@ -157,18 +198,19 @@ ai-vs-human-text-classification/
 ├── images/                                 # charts used in this README
 └── docs/
     ├── EDA_Report.pdf                      # full EDA report
-    └── Presentation_Slides.pdf             # project presentation
+    ├── Presentation_Slides.pdf             # project presentation
+    └── Research_Comparison.md              # comparison with 6 research papers
 ```
 
 ## 🛠️ Tech stack
 
-Python · pandas · NumPy · scikit-learn · SciPy · Matplotlib · Seaborn · joblib · Streamlit · Jupyter / Google Colab
+Python · pandas · NumPy · scikit-learn · Keras · SciPy · Matplotlib · Seaborn · joblib · Streamlit · Jupyter / Google Colab
 
 ## ⚠️ Limitations and future work
 
 - All texts are student-style essays on a limited set of topics. News, social media, newer AI models or paraphrased text would be harder.
 - Very short or casual texts are less reliable (the model learned from ~400-word essays).
-- **Next steps:** test on out-of-domain text, add paraphrased AI text, and compare with transformer models such as BERT.
+- **Next steps:** test on out-of-domain text, add paraphrased AI text, and compare with pretrained transformers such as BERT.
 
 ## 👩‍💻 Author
 
