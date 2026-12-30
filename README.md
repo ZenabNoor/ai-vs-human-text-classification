@@ -147,6 +147,8 @@ everyday words (*because, would, very, although*).
 
 Click the **Open in Colab** badge above, then choose **Runtime › Run all**. The dataset is downloaded automatically.
 
+A shorter version of the same pipeline, with every step explained, is in **[AI_vs_Human_Simple.ipynb](AI_vs_Human_Simple.ipynb)**. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZenabNoor/ai-vs-human-text-classification/blob/main/AI_vs_Human_Simple.ipynb)
+
 **Option 2: Run locally**
 
 ```bash
@@ -189,6 +191,7 @@ Liang et al. on detector bias) in **[docs/Research_Comparison.md](docs/Research_
 ```
 ai-vs-human-text-classification/
 ├── AI_vs_Human_Text_Classification.ipynb   # full pipeline: EDA → training → evaluation → saving
+├── AI_vs_Human_Simple.ipynb                # short version of the same pipeline
 ├── Neural_Networks.ipynb                  # 10 neural networks on a 20,000-essay sample
 ├── app.py                                  # Streamlit web app
 ├── run_app.bat                             # one-click launcher for Windows
