@@ -149,7 +149,13 @@ Click the **Open in Colab** badge above, then choose **Runtime › Run all**. Th
 
 A shorter version of the same pipeline, with every step explained, is in **[AI_vs_Human_Simple.ipynb](AI_vs_Human_Simple.ipynb)**. [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZenabNoor/ai-vs-human-text-classification/blob/main/AI_vs_Human_Simple.ipynb)
 
-**Option 2: Run locally**
+**Option 2: GitHub Codespaces (runs online, nothing to download)**
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ZenabNoor/ai-vs-human-text-classification)
+
+Click the badge, then **Create codespace**. The packages are installed and the web app starts by itself after a few minutes.
+
+**Option 3: Run locally**
 
 ```bash
 git clone https://github.com/ZenabNoor/ai-vs-human-text-classification.git
@@ -158,7 +164,7 @@ pip install -r requirements.txt
 jupyter notebook AI_vs_Human_Text_Classification.ipynb
 ```
 
-**Option 3: Try the web app**
+**Option 4: Try the web app on your computer**
 
 ```bash
 pip install -r requirements.txt
@@ -179,6 +185,7 @@ The final model is deployed as a **Streamlit web app** ([`app.py`](app.py)):
 | Where | How |
 |---|---|
 | **Local computer** | `streamlit run app.py` (or double-click `run_app.bat` on Windows), then open `http://localhost:8501` |
+| **GitHub Codespaces** | Click the Codespaces badge above. The app starts online in the browser |
 | **Streamlit Community Cloud** (free hosting) | Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub → **Create app** → choose this repo, branch `main`, file `app.py` → **Deploy**. It installs `requirements.txt` and gives a public link |
 
 ## 📚 Related research
@@ -193,6 +200,7 @@ ai-vs-human-text-classification/
 ├── AI_vs_Human_Text_Classification.ipynb   # full pipeline: EDA → training → evaluation → saving
 ├── AI_vs_Human_Simple.ipynb                # short version of the same pipeline
 ├── Neural_Networks.ipynb                  # 10 neural networks on a 20,000-essay sample
+├── .devcontainer/                         # settings for GitHub Codespaces
 ├── app.py                                  # Streamlit web app
 ├── run_app.bat                             # one-click launcher for Windows
 ├── requirements.txt
